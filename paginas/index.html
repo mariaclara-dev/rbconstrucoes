@@ -72,7 +72,7 @@
 
             </nav>
 
-            <button id="menu-btn" aria-label="Abrir menu de navegação">
+            <button id="menu-btn" type="button" aria-label="Abrir menu de navegação" aria-controls="menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -349,92 +349,83 @@
             </div>
 
             <div class="depoimentos-slider">
-                <button class="slider-btn prev">
+                <button class="slider-btn prev" type="button" aria-label="Ver depoimento anterior">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
 
-                <div class="slider-track">
+                <div class="slider-track" tabindex="0" role="region" aria-label="Depoimentos em vídeo" aria-roledescription="carrossel">
                     <!-- VÍDEO 01 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento1.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
+                    </article>
                     <!-- VÍDEO 02 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento2.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
+                    </article>
                     <!-- VÍDEO 03 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento3.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
+                    </article>
                     <!-- VÍDEO 04 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento4.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
+                    </article>
                     <!-- VÍDEO 05 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento5.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
+                    </article>
                     <!-- VÍDEO 06 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento6.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
+                    </article>
                     <!-- VÍDEO 07 -->
-                    <div class="video-depoimento">
+                    <article class="video-depoimento">
 
                         <div class="video-box">
-                            <video controls preload="metadata">
+                            <video controls playsinline preload="metadata" aria-label="Vídeo de depoimento de cliente da RB Construções">
                                 <source src="../assets/videos/depoimento7.mp4" type="video/mp4">
                                 Seu navegador não suporta vídeo.
                             </video>
                         </div>
-                    </div>
-                    <!-- VÍDEO 08 -->
-                    <div class="video-depoimento">
-                        <div class="video-box">
-                            <video controls preload="metadata">
-                                <source src="../assets/videos/depoimento8.mp4" type="video/mp4">
-                                Seu navegador não suporta vídeo.
-                            </video>
-                        </div>
-                    </div>
+                    </article>
                 </div>
-                <button class="slider-btn next">
+                <button class="slider-btn next" type="button" aria-label="Ver próximo depoimento">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -493,7 +484,6 @@
                     </p>
                 </div>
             </div>
-        </div>
         <!-- BOTÃO WHATSAPP -->
         <div class="contato-botao">
             <a href="https://wa.me/5584998921023" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">

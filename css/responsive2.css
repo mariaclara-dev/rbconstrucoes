@@ -321,3 +321,117 @@
         transition-duration: .01ms !important;
     }
 }
+
+
+/* CAMPO DE NOME — CHATBOT RB CONSTRUÇÕES */
+.input-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 0;
+}
+
+.input-area input {
+    display: block;
+    flex: 1 1 180px;
+    width: 0;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: 1.5px solid #d7e2ec;
+    border-radius: 14px;
+    background: #fff;
+    color: #2F2F2F;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.input-area input::placeholder { color: #8997a5; }
+
+.input-area input:focus {
+    border-color: #197CB5;
+    box-shadow: 0 0 0 3px rgba(25, 124, 181, .13);
+}
+
+.input-area input[aria-invalid="true"] { border-color: #d64545; }
+
+.input-area button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 105px;
+    min-height: 52px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: #1055a0;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s ease, transform .2s ease;
+}
+
+.input-area button:hover {
+    background: #17324B;
+    transform: translateY(-1px);
+}
+
+.input-area button:active { transform: scale(.98); }
+
+.erro-nome {
+    display: block;
+    flex: 0 0 100%;
+    min-height: 0;
+    color: #c0392b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.erro-nome:empty { display: none; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    .input-area { gap: 8px; }
+    .input-area input {
+        flex-basis: 150px;
+        height: 50px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+    .input-area button {
+        min-width: 88px;
+        min-height: 50px;
+        padding: 0 15px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .input-area { gap: 6px; }
+    .input-area input {
+        flex-basis: 120px;
+        padding: 0 10px;
+        font-size: 13px;
+    }
+    .input-area button {
+        min-width: 78px;
+        padding: 0 11px;
+        font-size: 13px;
+    }
+}

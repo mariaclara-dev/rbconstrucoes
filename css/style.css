@@ -152,7 +152,7 @@ footer hr { border: none; height: 1px; background: rgba(255, 255, 255, .35); mar
 
 .obra-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0, 0, 0, .18); }
 
-.obra-card-img { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #f5f7fa; }
+.obra-card-img { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #F5F7FA; display: flex; align-items: center; justify-content: center; }
 
 .obra-card-img::before { content: ""; position: absolute; inset: 0; background: linear-gradient(
         to top,
@@ -161,7 +161,7 @@ footer hr { border: none; height: 1px; background: rgba(255, 255, 255, .35); mar
         rgba(10, 25, 40, .05) 100%
     ); z-index: 1; }
 
-.obra-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s ease; }
+.obra-card-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #F5F7FA; transition: transform .5s ease; }
 
 .obra-card:hover .obra-card-img img { transform: scale(1.05); }
 
@@ -556,7 +556,7 @@ nav a.selecionado { color: #53B3E5 !important; }
 
 .video-box { width: 100%; aspect-ratio: 9/16; overflow: hidden; border-radius: 20px; background: #000; box-shadow: 0 15px 35px rgba(0,0,0,.18); }
 
-.video-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-box video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
 
 .video-info { padding: 22px; margin-top: 0; text-align: center; }
 
@@ -824,3 +824,35 @@ img, video, iframe { max-width: 100%; }
     width: auto; height: auto; max-width: 95vw; max-height: 95vh;
     object-fit: contain; border-radius: 20px;
 }
+
+
+/* ==================================================
+   REFINAMENTOS DE ACESSIBILIDADE E COMPONENTES
+   ================================================== */
+:where(a, button, input, video, [tabindex]):focus-visible {
+    outline: 3px solid #53B3E5;
+    outline-offset: 4px;
+}
+button, a { touch-action: manipulation; }
+#menu-btn { min-width: 44px; min-height: 44px; }
+.slider-btn { min-width: 44px; min-height: 44px; }
+.video-depoimento { min-width: 0; }
+.video-box { background: #000; }
+.obra-card-img { background-color: #F5F7FA; }
+.obra-card-img::before { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Layout dos controles do carrossel de depoimentos */
+.depoimentos-slider { position: relative; display: flex; align-items: center; width: 100%; }
+#depoimentos .slider-track { padding: 10px 68px; }
+#depoimentos .slider-btn.prev { left: 4px; }
+#depoimentos .slider-btn.next { right: 4px; }
+#depoimentos .slider-btn:disabled { opacity: .38; cursor: not-allowed; transform: translateY(-50%); }
+#depoimentos .slider-btn:disabled:hover { background: #fff; color: var(--cor-principal); }
