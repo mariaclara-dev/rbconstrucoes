@@ -612,3 +612,291 @@ nav a::after { display: none; }
     .modal-info h2 { font-size: 18px; } .modal-info p { font-size: 13px; }
     .modal-anterior, .modal-proximo { width: 34px; height: 34px; font-size: 15px; }
 }
+
+
+/* ==================================================
+   AJUSTES FINAIS — MOBILE, TABLET E ACESSIBILIDADE
+   ================================================== */
+@media (max-width: 900px) {
+    header { height: 80px; }
+    nav {
+        top: 80px;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 18px 6%;
+        gap: 0;
+    }
+    nav a { min-height: 48px; display: flex; align-items: center; }
+    .obra-card-img { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+    .obra-card-img img { object-fit: contain; }
+}
+@media (max-width: 650px) {
+    #depoimentos { padding: 64px 0; }
+    .depoimentos-slider { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; gap: 8px; }
+    #depoimentos .slider-btn { position: static; transform: none; }
+    #depoimentos .slider-btn:hover { transform: none; }
+    #depoimentos .slider-track { padding: 8px 2px 18px; }
+    #depoimentos .slider-track { padding: 8px 2px 18px; }
+    .slider-track {
+        min-width: 0;
+        width: 100%;
+        gap: 14px;
+        padding: 8px 2px 18px;
+        scroll-padding-inline: 2px;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+    .video-depoimento { flex: 0 0 100%; scroll-snap-align: center; }
+    .video-box { aspect-ratio: 9 / 16; }
+    .slider-btn { width: 42px; height: 42px; min-width: 42px; min-height: 42px; }
+}
+@media (max-width: 380px) {
+    .depoimentos-slider { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 5px; }
+    .slider-btn { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
+    .video-depoimento { border-radius: 14px; }
+}
+@media (min-width: 651px) {
+    .slider-track { scroll-snap-type: x proximity; }
+    .video-depoimento { scroll-snap-align: start; }
+}
+@media (hover: none) and (pointer: coarse) {
+    .video-depoimento:hover { transform: none; }
+    .obra-card:hover .obra-card-img img { transform: none; }
+}
+
+
+
+/* =====================================================
+   HERO / SLIDES — AJUSTES EXCLUSIVOS PARA CELULAR
+   O layout desktop permanece inalterado.
+===================================================== */
+@media (max-width: 600px) {
+    .hero {
+        height: 100svh;
+        min-height: 590px;
+        background-attachment: scroll;
+    }
+
+    .slider,
+    .slide {
+        height: 100%;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    /* Deixa a leitura do texto mais confortável sobre as fotos */
+    .overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(10, 25, 40, .24) 0%,
+            rgba(10, 25, 40, .38) 35%,
+            rgba(10, 25, 40, .76) 70%,
+            rgba(10, 25, 40, .84) 100%
+        );
+    }
+
+    /* Texto com largura e tamanho adequados à tela estreita */
+    .hero-conteudo {
+        top: 59%;
+        left: 6%;
+        width: 88%;
+        max-width: none;
+        transform: translateY(-50%);
+        padding: 0;
+    }
+
+    .hero-conteudo span {
+        max-width: 100%;
+        padding: 7px 11px;
+        font-size: 9px;
+        line-height: 1.4;
+        letter-spacing: 1.4px;
+        white-space: normal;
+    }
+
+    .hero-conteudo h1 {
+        margin: 13px 0 9px;
+        font-size: clamp(29px, 8.2vw, 38px);
+        line-height: 1.12;
+        letter-spacing: -.5px;
+        overflow-wrap: break-word;
+    }
+
+    .hero-conteudo p {
+        max-width: 100%;
+        font-size: clamp(14px, 3.8vw, 16px);
+        line-height: 1.55;
+    }
+
+    /* Setas posicionadas acima do texto para não cobrir o título */
+    .seta {
+        top: 31%;
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+        background: rgba(10, 35, 55, .48);
+        border: 1px solid rgba(255, 255, 255, .7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .esquerda {
+        left: 12px;
+    }
+
+    .direita {
+        right: 12px;
+    }
+
+    .slider-botoes {
+        bottom: 22px;
+        left: 50%;
+        gap: 13px;
+        z-index: 30;
+    }
+
+    .indicador {
+        width: 9px;
+        height: 9px;
+        opacity: .65;
+    }
+
+    .indicador.ativo {
+        transform: scale(1.35);
+    }
+}
+
+/* Ajuste extra para celulares muito estreitos */
+@media (max-width: 380px) {
+    .hero-conteudo {
+        top: 60%;
+        width: 86%;
+        left: 7%;
+    }
+
+    .hero-conteudo h1 {
+        font-size: clamp(27px, 8vw, 32px);
+    }
+
+    .hero-conteudo p {
+        font-size: 14px;
+        line-height: 1.48;
+    }
+
+    .hero-conteudo span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .seta {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Em celulares na horizontal, evita que o conteúdo fique espremido */
+@media (max-width: 900px) and (max-height: 520px) {
+    .hero {
+        height: 620px;
+        min-height: 620px;
+    }
+
+    .hero-conteudo {
+        top: 58%;
+    }
+
+    .seta {
+        top: 28%;
+    }
+}
+
+/* ==========================================
+   CABEÇALHO FIXO NO TOPO — MOBILE
+========================================== */
+
+@media (max-width: 900px) {
+
+    header,
+    header.ativo {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 80px !important;
+        min-height: 80px;
+        z-index: 100000 !important;
+
+        display: flex;
+        align-items: center;
+
+        background: #FFFFFF !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+    }
+
+    header .container {
+        width: 90%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header .logo img {
+        height: 62px;
+        width: auto;
+    }
+
+    #menu-btn {
+        position: relative;
+        z-index: 100002;
+    }
+
+    /* Menu aberto abaixo do cabeçalho */
+    header nav {
+        position: absolute !important;
+        top: 80px !important;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 100001;
+
+        background: #FFFFFF;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+    }
+
+    header nav.ativo {
+        display: flex !important;
+    }
+
+    /* Evita que as seções escondam seus títulos sob o cabeçalho */
+    section:not(.hero) {
+        scroll-margin-top: 95px !important;
+    }
+}
+
+/* CABEÇALHO SEMPRE VISÍVEL NO CELULAR */
+@media (max-width: 900px) {
+    body {
+        padding-top: 80px !important;
+    }
+
+    #header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 80px !important;
+        z-index: 999999 !important;
+        transform: none !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}

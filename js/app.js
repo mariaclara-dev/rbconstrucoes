@@ -3,25 +3,42 @@ RB CONSTRUÇÕES
 ==================================================*/
 
 
-/*=========================
-HEADER
-=========================*/
+
+/* =========================
+   HEADER SEMPRE FIXO
+========================= */
 
 const header = document.getElementById("header");
 
-window.addEventListener("scroll", () => {
+if (header) {
 
-    if (window.scrollY > 60) {
+    function manterHeaderVisivel() {
 
-        header.classList.add("ativo");
+        if (window.innerWidth <= 900) {
 
-    } else {
+            header.style.setProperty("position", "fixed", "important");
+            header.style.setProperty("top", "0px", "important");
+            header.style.setProperty("transform", "none", "important");
+            header.style.setProperty("visibility", "visible", "important");
+            header.style.setProperty("opacity", "1", "important");
 
-        header.classList.remove("ativo");
+        }
 
+        if (window.scrollY > 60) {
+            header.classList.add("ativo");
+        } else {
+            header.classList.remove("ativo");
+        }
     }
 
-});
+    window.addEventListener("scroll", manterHeaderVisivel, {
+        passive: true
+    });
+
+    window.addEventListener("resize", manterHeaderVisivel);
+
+    manterHeaderVisivel();
+}
 
 
 /*=========================
@@ -89,24 +106,30 @@ const menuBtn = document.getElementById("menu-btn");
 const menu = document.getElementById("menu");
 
 if (menuBtn && menu) {
+    const fecharMenu = () => {
+        menu.classList.remove("ativo");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Abrir menu de navegação");
+    };
 
     menuBtn.addEventListener("click", () => {
-
-        menu.classList.toggle("ativo");
-
+        const aberto = menu.classList.toggle("ativo");
+        menuBtn.setAttribute("aria-expanded", String(aberto));
+        menuBtn.setAttribute("aria-label", aberto ? "Fechar menu de navegação" : "Abrir menu de navegação");
     });
 
+    menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", fecharMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") fecharMenu();
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) fecharMenu();
+    });
 }
-
-document.querySelectorAll("#menu a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        menu.classList.remove("ativo");
-
-    });
-
-});
 
 
 /*=========================
@@ -448,7 +471,17 @@ function carregarProjeto(indice) {
 
 
 botoesModal.forEach((botao) => {
-
+    if (botao.tagName !== "BUTTON" && botao.tagName !== "A") {
+        botao.setAttribute("role", "button");
+        botao.setAttribute("tabindex", "0");
+        botao.setAttribute("aria-label", botao.dataset.titulo ? `Visualizar ${botao.dataset.titulo}` : "Visualizar obra");
+        botao.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                botao.click();
+            }
+        });
+    }
 
     botao.addEventListener("click", () => {
 
@@ -484,7 +517,11 @@ botoesModal.forEach((botao) => {
         );
 
         modal.classList.add("ativo");
-
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-hidden", "false");
+        if (modalTitulo) modal.setAttribute("aria-label", modalTitulo.textContent || "Detalhes da obra");
+        if (fecharModal) fecharModal.focus();
 
         carregarProjeto(indiceAtual);
 
@@ -732,26 +769,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
-const track = document.querySelector(".slider-track");
+/*=====================================================
+   CARROSSEL DE DEPOIMENTOS
+   Navegação por botões, teclado, toque e rolagem nativa.
+=====================================================*/
+(() => {
+    const secao = document.getElementById("depoimentos");
+    if (!secao) return;
 
-document.querySelector(".next").addEventListener("click", () => {
+    const track = secao.querySelector(".slider-track");
+    const botaoProximo = secao.querySelector(".slider-btn.next");
+    const botaoAnterior = secao.querySelector(".slider-btn.prev");
 
-    const card = document.querySelector(".video-depoimento");
+    if (!track || !botaoProximo || !botaoAnterior) return;
 
-    track.scrollBy({
-        left: card.offsetWidth + 25,
-        behavior: "smooth"
+    const distanciaDoCard = () => {
+        const card = track.querySelector(".video-depoimento");
+        if (!card) return track.clientWidth;
+        const estilos = window.getComputedStyle(track);
+        const gap = parseFloat(estilos.columnGap || estilos.gap) || 0;
+        return card.getBoundingClientRect().width + gap;
+    };
+
+    const atualizarControles = () => {
+        const maximo = track.scrollWidth - track.clientWidth;
+        const noInicio = track.scrollLeft <= 2;
+        const noFim = track.scrollLeft >= maximo - 2;
+        botaoAnterior.disabled = noInicio;
+        botaoProximo.disabled = noFim;
+        botaoAnterior.setAttribute("aria-disabled", String(noInicio));
+        botaoProximo.setAttribute("aria-disabled", String(noFim));
+    };
+
+    botaoProximo.addEventListener("click", () => {
+        track.scrollBy({ left: distanciaDoCard(), behavior: "smooth" });
     });
 
-});
-
-document.querySelector(".prev").addEventListener("click", () => {
-
-    const card = document.querySelector(".video-depoimento");
-
-    track.scrollBy({
-        left: -(card.offsetWidth + 25),
-        behavior: "smooth"
+    botaoAnterior.addEventListener("click", () => {
+        track.scrollBy({ left: -distanciaDoCard(), behavior: "smooth" });
     });
 
-});
+    track.addEventListener("scroll", atualizarControles, { passive: true });
+    window.addEventListener("resize", atualizarControles);
+    atualizarControles();
+})();

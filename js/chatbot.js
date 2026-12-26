@@ -253,34 +253,53 @@ function mostrarSetores() {
 }
 
 // Solicita o nome do cliente
+
 function solicitarNome() {
 
     liberarOpcoes();
 
     options.innerHTML = `
-
-        <div class="input-area">
-
+        <form class="input-area" id="formNome">
             <input
                 type="text"
                 id="nomeCliente"
-                placeholder="Digite seu nome">
+                placeholder="Digite seu nome completo"
+                autocomplete="name"
+                maxlength="80"
+                required
+            >
 
-            <button id="btnEnviarNome">
+            <button type="submit">
                 Enviar
             </button>
-
-        </div>
-
+        </form>
     `;
 
-    document
-        .getElementById("btnEnviarNome")
-        .addEventListener("click", enviarNome);
+    const form = document.getElementById("formNome");
+    const input = document.getElementById("nomeCliente");
 
-    document.getElementById("nomeCliente").focus();
+    form.addEventListener("submit", (evento) => {
 
+        evento.preventDefault();
+
+        if (input.value.trim().length < 3) {
+            input.setCustomValidity("Digite seu nome completo.");
+            input.reportValidity();
+            return;
+        }
+
+        input.setCustomValidity("");
+        enviarNome();
+
+    });
+
+    input.addEventListener("input", () => {
+        input.setCustomValidity("");
+    });
+
+    input.focus();
 }
+
 
 // Mostra o botão do WhatsApp
 function mostrarBotaoWhatsApp() {
